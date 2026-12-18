@@ -1,0 +1,24 @@
+# ONYX product intent only. This file is documentation and is NOT
+# automatically consumed by Tor Browser Build or applied to the APK.
+profile:
+  name: ONYX
+  platform: android
+  abi: arm64-v8a
+  javascript_security_level: safest
+  network:
+    tor_only: true
+    direct_fallback: false
+    bridges: automatic
+    stop_tor_on_explicit_exit: true
+  privacy:
+    telemetry: false
+    account_or_cloud_sync: false
+    persist_history: false
+    clear_site_data_on_explicit_exit: true
+    aggressive_tracking_protection: true
+    reject_cookie_banners: desired
+  requirements:
+    - Preserve Tor Browser anti-fingerprinting protections.
+    - Do not weaken isolation or introduce unreviewed extensions.
+    - Verify DNS, IP, WebRTC, kill-switch, bridge and persistence behavior.
+    - Treat this profile as requirements, not implemented functionality.
