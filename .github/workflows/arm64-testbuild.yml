@@ -2,17 +2,28 @@ name: ONYX ARM64 upstream test build
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/arm64-testbuild.yml"
+      - "scripts/**"
 
 permissions:
   contents: read
 
 jobs:
   build:
-    # Use an isolated, disposable self-hosted Linux runner. Do not expose
-    # secrets or privileged host resources to untrusted pull requests.
-    runs-on: [self-hosted, linux, x64]
+    # Standard GitHub-hosted runner: free for public repositories.
+    # Its disk is limited; this run will establish whether upstream fits.
+    runs-on: ubuntu-24.04
     timeout-minutes: 360
     steps:
+      - name: Show runner resources
+        run: |
+          uname -a
+          df -h
+          free -h
+          nproc
+
       - name: Checkout ONYX
         uses: actions/checkout@v4
 
@@ -26,6 +37,12 @@ jobs:
 
       - name: Build upstream Android ARM64 test APK
         run: ./scripts/build-arm64-test.sh
+
+      - name: Verify APK
+        run: |
+          for apk in artifacts/*.apk; do
+            ./scripts/verify-apk.sh "$apk"
+          done
 
       - name: Upload test artifacts
         uses: actions/upload-artifact@v4
