@@ -1,0 +1,36 @@
+name: ONYX ARM64 upstream test build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Use an isolated, disposable self-hosted Linux runner. Do not expose
+    # secrets or privileged host resources to untrusted pull requests.
+    runs-on: [self-hosted, linux, x64]
+    timeout-minutes: 360
+    steps:
+      - name: Checkout ONYX
+        uses: actions/checkout@v4
+
+      - name: Install basic tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git make curl unzip zip python3
+
+      - name: Bootstrap upstream
+        run: ./scripts/bootstrap-upstream.sh
+
+      - name: Build upstream Android ARM64 test APK
+        run: ./scripts/build-arm64-test.sh
+
+      - name: Upload test artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: onyx-upstream-arm64-testbuild
+          path: artifacts/*.apk
+          if-no-files-found: error
+          retention-days: 7
