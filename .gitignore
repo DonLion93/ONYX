@@ -1,0 +1,11 @@
+# Build outputs
+upstream/
+out/
+artifacts/*
+!artifacts/.gitkeep
+# Local secrets and machine-specific settings
+*.jks
+*.keystore
+local.properties
+rbm.local.conf
+.DS_Store
