@@ -45,6 +45,17 @@ jobs:
       - name: Build upstream Android ARM64 test APK
         run: bash ./scripts/build-arm64-test.sh
 
+      - name: Upload diagnostic build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: onyx-build-diagnostics
+          path: |
+            upstream/tor-browser-build/logs/**/*.log
+            upstream/tor-browser-build/logs/*.log
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Verify APK
         run: |
           for apk in artifacts/*.apk; do
