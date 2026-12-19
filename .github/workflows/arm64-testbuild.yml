@@ -33,15 +33,15 @@ jobs:
           sudo apt-get install -y git make curl unzip zip python3
 
       - name: Bootstrap upstream
-        run: ./scripts/bootstrap-upstream.sh
+        run: bash ./scripts/bootstrap-upstream.sh
 
       - name: Build upstream Android ARM64 test APK
-        run: ./scripts/build-arm64-test.sh
+        run: bash ./scripts/build-arm64-test.sh
 
       - name: Verify APK
         run: |
           for apk in artifacts/*.apk; do
-            ./scripts/verify-apk.sh "$apk"
+            bash ./scripts/verify-apk.sh "$apk"
           done
 
       - name: Upload test artifacts
