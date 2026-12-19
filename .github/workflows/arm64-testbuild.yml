@@ -30,7 +30,7 @@ jobs:
       - name: Install basic tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y git make curl unzip zip python3
+          sudo apt-get install -y git make curl unzip zip python3 libdatetime-perl libyaml-libyaml-perl libtemplate-perl libsort-versions-perl libdigest-sha-perl libfile-copy-recursive-perl libio-socket-ssl-perl libjson-perl libpath-tiny-perl libtext-template-perl libtry-tiny-perl liburi-perl libwww-perl
 
       - name: Bootstrap upstream
         run: bash ./scripts/bootstrap-upstream.sh
