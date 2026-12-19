@@ -30,7 +30,7 @@ jobs:
       - name: Install basic tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y git make curl unzip zip python3 libdatetime-perl libyaml-libyaml-perl libtemplate-perl libsort-versions-perl libstring-shellquote-perl libcapture-tiny-perl libdata-uuid-perl libdigest-sha-perl libfile-copy-recursive-perl libio-socket-ssl-perl libjson-perl libpath-tiny-perl libtext-template-perl libtry-tiny-perl liburi-perl libwww-perl
+          sudo apt-get install -y git make curl unzip zip 7zip build-essential autoconf autoconf2.13 automake autopoint autotools-dev bison bsdiff bzip2 gettext-base gyp jq libssl-dev libtool openjdk-17-jdk-headless pkg-config python3 python3-venv tcl wget xz-utils yasm zlib1g-dev apksigner libfile-slurp-perl libparallel-forkmanager-perl libdatetime-perl libyaml-libyaml-perl libtemplate-perl libsort-versions-perl libstring-shellquote-perl libcapture-tiny-perl libdata-uuid-perl libdigest-sha-perl libfile-copy-recursive-perl libio-socket-ssl-perl libjson-perl libpath-tiny-perl libtext-template-perl libtry-tiny-perl liburi-perl libwww-perl
 
       - name: Enable user namespaces required by Tor build
         run: |
