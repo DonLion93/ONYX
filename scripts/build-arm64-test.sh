@@ -14,7 +14,11 @@ mkdir -p "$OUT"
 cd "$UPSTREAM"
 
 # Verify this target against the current Tor Browser Build documentation.
-./rbm/rbm build release --target no_containers --target testbuild --target torbrowser-android-aarch64
+export RBM_NO_DEBUG=1
+
+# Select exactly one Android ABI. The explicit browser-single-platform and
+# browser-android-aarch64 targets prevent RBM from defaulting to ARMv7.
+./rbm/rbm build release --target no_containers --target testbuild --target browser-single-platform --target browser-android-aarch64 --target torbrowser
 
 echo "Searching upstream output for APK artifacts..."
 mapfile -t apks < <(find "$UPSTREAM" -type f -name '*.apk' -print)
