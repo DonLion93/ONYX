@@ -32,6 +32,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git make curl unzip zip python3 libdatetime-perl libyaml-libyaml-perl libtemplate-perl libsort-versions-perl libstring-shellquote-perl libcapture-tiny-perl libdata-uuid-perl libdigest-sha-perl libfile-copy-recursive-perl libio-socket-ssl-perl libjson-perl libpath-tiny-perl libtext-template-perl libtry-tiny-perl liburi-perl libwww-perl
 
+      - name: Enable user namespaces required by Tor build
+        run: |
+          # Ubuntu 24.04 restricts unprivileged user namespaces via AppArmor by default.
+          # Tor Browser Build uses user namespaces for its isolated build containers.
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          test "$(cat /proc/sys/kernel/apparmor_restrict_unprivileged_userns)" = "0"
+
       - name: Bootstrap upstream
         run: bash ./scripts/bootstrap-upstream.sh
 
