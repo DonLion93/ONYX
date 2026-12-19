@@ -14,7 +14,7 @@ mkdir -p "$OUT"
 cd "$UPSTREAM"
 
 # Verify this target against the current Tor Browser Build documentation.
-./rbm/rbm build release --target testbuild --target torbrowser-android-aarch64
+./rbm/rbm build release --target no_containers --target testbuild --target torbrowser-android-aarch64
 
 echo "Searching upstream output for APK artifacts..."
 mapfile -t apks < <(find "$UPSTREAM" -type f -name '*.apk' -print)
